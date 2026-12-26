@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Harshit</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 20%,#4a3270,#17132e 70%);color:#fff6e6;font-family:Kalam,cursive;text-align:center;overflow-x:hidden;display:grid;place-items:center;padding:24px 16px}
+section{display:none;width:100%;max-width:380px;animation:in .7s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+h1,h2{font-family:Caveat,cursive;line-height:1.1;color:#ffd87a}
+h1{font-size:3.6rem}h2{font-size:2.5rem;margin-bottom:16px}
+button{font:700 1.1rem Kalam,cursive;background:#ff6f7d;color:#fff;border:0;border-radius:40px;padding:11px 30px;margin-top:26px;box-shadow:0 5px 0 #b83e56;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b83e56}
+.env{width:260px;height:170px;margin:30px auto 0;position:relative;background:#f3d9a4;border-radius:8px;cursor:pointer;box-shadow:0 20px 40px #0007}
+.env::before{content:"";position:absolute;inset:0;background:#e5c283;clip-path:polygon(0 0,100% 0,50% 62%)}
+.seal{position:absolute;left:100px;top:74px;width:60px;height:60px;border-radius:50%;background:#c93248;font:700 2rem/60px Caveat,cursive;color:#fff}
+.cake{width:250px;margin:80px auto 0;position:relative}
+.tier{height:62px;margin:auto;border-radius:14px 14px 6px 6px;background:linear-gradient(#fff3e0 0 30%,#e98aa0 30%)}
+.top{width:170px}
+.candles{position:absolute;bottom:100%;left:40px;right:40px;display:flex;justify-content:center;gap:26px}
+.c{width:34px;height:62px;cursor:pointer;background:linear-gradient(#7fd3e8,#7fd3e8) bottom/10px 40px no-repeat;position:relative}
+.c::before{content:"";position:absolute;left:9px;top:0;width:16px;height:23px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff7b0,#ff9b21);box-shadow:0 0 22px 8px #ffb3405c;animation:f .35s infinite alternate}
+.c.off::before{display:none}
+@keyframes f{to{transform:scale(.85,1.12) rotate(5deg)}}
+.pol{background:#fffaf0;color:#33274d;padding:12px 12px 16px;width:240px;margin:auto;box-shadow:0 14px 30px #0008;transform:rotate(-3deg);cursor:pointer}
+.art{height:200px;display:grid;place-items:center;font-size:6rem;background:#cfe3f5}
+.paper{background:repeating-linear-gradient(#fffaf0 0 31px,#cbd9ee 31px 32px);color:#33274d;text-align:left;padding:32px 22px;line-height:32px;min-height:340px;border-radius:4px;box-shadow:0 14px 30px #0008}
+.bal{position:fixed;bottom:-90px;width:46px;height:58px;border-radius:50%;animation:up 6s linear forwards;pointer-events:none;opacity:.9}
+.bal::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:40px;background:#fff8}
+@keyframes up{to{transform:translateY(-125vh) rotate(12deg)}}
+</style>
+</head>
+<body>
+<section class="on" id="lock">
+  <div style="font-size:6rem">🔒</div>
+  <h2>A surprise is waiting</h2>
+  <p>It opens at 12:00 midnight</p>
+  <h1 id="left"></h1>
+</section>
+
+<section>
+  <h1>Harshit,<br>this is for you</h1>
+  <div class="env" role="button" tabindex="0" id="env"><div class="seal">H</div></div>
+  <p style="margin-top:24px">Tap to open the envelope</p>
+</section>
+
+<section>
+  <h1>Happy 18th<br>Birthday!</h1>
+  <div class="cake">
+    <div class="candles"><div class="c"></div><div class="c"></div><div class="c"></div></div>
+    <div class="tier top"></div><div class="tier"></div>
+  </div>
+  <p id="hint" style="margin-top:24px">Close your eyes, make a wish,<br>then tap each candle</p>
+  <button id="n1" hidden>Next</button>
+</section>
+
+<section>
+  <h2>A few little things</h2>
+  <div class="pol" id="pol" role="button" tabindex="0"><div class="art" id="art">🏏</div><p id="cap"></p></div>
+  <p style="margin-top:22px">Tap the card to see more</p>
+</section>
+
+<section>
+  <div class="paper" id="letter"></div>
+  <button id="n2" hidden>One last thing</button>
+</section>
+
+<section>
+  <h2>Your gift</h2>
+  <div style="font-size:7rem">🎁</div>
+  <p>One treat at a place of your choice.<br>Take a screenshot so I can't back out!</p>
+  <button id="again">Celebrate again</button>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const s = document.querySelectorAll('section');
+const go = i => s.forEach((x,n) => x.classList.toggle('on', n === i + 1));
+
+function balloons(){
+  const col = ['#ff6f7d','#ffd87a','#7fd3e8','#a78bfa','#8bd17c'];
+  for(let i=0;i<22;i++){
+    const b = document.createElement('i');
+    b.className = 'bal';
+    b.style.left = Math.random()*92 + 'vw';
+    b.style.background = col[i%5];
+    b.style.animationDelay = Math.random()*2 + 's';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 8500);
+  }
+}
+
+// birthday song, made in the browser so it plays on every phone
+let ac;
+function tune(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A) return;
+  if(navigator.audioSession) navigator.audioSession.type = 'playback';
+  if(ac) ac.close();
+  const a = ac = new A();
+  a.resume();
+  let t = a.currentTime + .1;
+  const play = (f,at,d,v,type) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v,at);
+    g.gain.exponentialRampToValueAtTime(.001,at+d);
+    o.connect(g).connect(a.destination);
+    o.start(at); o.stop(at+d);
+  };
+  const notes = [[392,.3],[392,.15],[440,.45],[392,.45],[523,.45],[494,.9],
+    [392,.3],[392,.15],[440,.45],[392,.45],[587,.45],[523,.9],
+    [392,.3],[392,.15],[784,.45],[659,.45],[523,.45],[494,.45],[440,.9],
+    [698,.3],[698,.15],[659,.45],[523,.45],[587,.45],[523,1]];
+  const bass = {2:131,5:98,8:131,9:98,11:131,14:131,17:175,21:131,23:98,24:131};
+  for(let r=0;r<2;r++){
+    notes.forEach(([f,d],i) => {
+      play(f,t,d*1.4,.25,'triangle');
+      play(f*2,t,d,.06,'sine');
+      if(bass[i]) play(bass[i],t,1.2,.15,'sine');
+      t += d*1.15;
+    });
+    t += .8;
+  }
+}
+
+$('env').onclick = () => { go(1); tune(); };
+
+const c = document.querySelectorAll('.c');
+c.forEach(x => x.onclick = () => {
+  x.classList.add('off');
+  if(document.querySelectorAll('.off').length === c.length){
+    $('hint').textContent = 'Wish locked in! 🎉';
+    $('n1').hidden = false;
+    balloons();
+  }
+});
+
+const memo = [
+  ['🏏','May you always play to win'],
+  ['📺','Our remote fights will go on'],
+  ['🍕','The last slice? Fine, it’s yours today'],
+  ['🤝','Whatever happens, I’ve got your back']
+];
+let m = 0;
+const show = () => { $('art').textContent = memo[m][0]; $('cap').textContent = memo[m][1]; };
+show();
+$('n1').onclick = () => go(2);
+$('pol').onclick = () => {
+  if(++m < memo.length) return show();
+  go(3); write();
+};
+
+const text = "Hey little brother,\n\nYou are 18 today. To me, you are still the little one who followed me everywhere.\n\nDream big, work hard, and if you ever get stuck, tell me first.\n\nHappy birthday ❤️";
+function write(){
+  let i = 0;
+  const p = $('letter');
+  p.style.whiteSpace = 'pre-wrap';
+  const timer = setInterval(() => {
+    p.textContent = text.slice(0, ++i);
+    if(i >= text.length){ clearInterval(timer); $('n2').hidden = false; }
+  }, 35);
+}
+$('n2').onclick = () => { go(4); balloons(); };
+$('again').onclick = () => { balloons(); tune(); };
+
+// lock until 27 Dec 2026, 12:00 AM India time
+const openAt = new Date('2026-12-27T00:00:00+05:30').getTime();
+function check(){
+  const ms = openAt - Date.now();
+  if(ms <= 0 || location.hash === '#preview'){ go(0); return; }
+  const z = n => String(Math.floor(n)).padStart(2,'0');
+  $('left').textContent = z(ms/3600000) + ':' + z(ms/60000%60) + ':' + z(ms/1000%60);
+  setTimeout(check, 500);
+}
+check();
+</script>
+</body>
+</html>
