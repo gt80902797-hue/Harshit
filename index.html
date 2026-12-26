@@ -170,7 +170,7 @@ $('n2').onclick = () => { go(4); balloons(); };
 $('again').onclick = () => { balloons(); tune(); };
 
 // lock until 27 Dec 2026, 12:00 AM India time
-const openAt = new Date('2026-12-27T00:00:00+05:30').getTime();
+const openAt = new Date('2026-12-26T00:00:00+05:30').getTime();
 function check(){
   const ms = openAt - Date.now();
   if(ms <= 0 || location.hash === '#preview'){ go(0); return; }
